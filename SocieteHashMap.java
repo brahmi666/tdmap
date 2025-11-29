@@ -12,25 +12,25 @@ public class SocieteHashMap implements InterfaceSociete {
     public void ajouterEmployeDepartement(Employe e, Departement d) {
         if (e != null && d != null) {
             employeDepartementMap.put(e, d);
-            System.out.println("Ajout de l'employé au département effectué.");
+            System.out.println("Ajout effectué.");
         } else {
-            System.out.println("Erreur : employé ou département manquant (null).");
+            System.out.println("Erreur null.");
         }
     }
 
     @Override
     public void supprimerEmploye(Employe e) {
         if (employeDepartementMap.remove(e) != null) {
-            System.out.println("Suppression de l'employé réussie.");
+            System.out.println("Suppression réussie.");
         } else {
-            System.out.println("Aucun employé correspondant trouvé.");
+            System.out.println("Aucun employé ");
         }
     }
 
     @Override
     public void afficherLesEmployesLeursDepartements() {
         if (employeDepartementMap.isEmpty()) {
-            System.out.println("La société ne contient aucun employé.");
+            System.out.println("La société  contient aucun employé.");
             return;
         }
         System.out.println("Employés et leurs départements :");

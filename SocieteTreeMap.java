@@ -3,19 +3,44 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public class SocieteTreeMap implements InterfaceSociete {
-    private TreeMap<Employe, Departement> employeDepartementMap;
+    public TreeMap<Employe, Departement> employeDepartementMap;
 
     public SocieteTreeMap() {
-        // TreeMap avec un comparateur pour les Employes (par CIN)
         this.employeDepartementMap = new TreeMap<>(new Comparator<Employe>() {
             @Override
             public int compare(Employe e1, Employe e2) {
-                if (e1.getCin() == null && e2.getCin() == null) return 0;
-                if (e1.getCin() == null) return -1;
-                if (e2.getCin() == null) return 1;
-                return e1.getCin().compareTo(e2.getCin());
+                if (e1 == e2) return 0;
+                if (e1 == null) return -1;
+                if (e2 == null) return 1;
+                String n1 = e1.getNom();
+                String n2 = e2.getNom();
+                if (n1 == null && n2 == null) {
+                    String p1 = e1.getPrenom();
+                    String p2 = e2.getPrenom();
+                    if (p1 == null && p2 == null) return 0;
+                    if (p1 == null) return -1;
+                    if (p2 == null) return 1;
+                    return p1.compareTo(p2);
+                }
+                if (n1 == null) return -1;
+                if (n2 == null) return 1;
+                int cmp = n1.compareTo(n2);
+                if (cmp != 0) return cmp;
+                String p1 = e1.getPrenom();
+                String p2 = e2.getPrenom();
+                if (p1 == null && p2 == null) return 0;
+                if (p1 == null) return -1;
+                if (p2 == null) return 1;
+                return p1.compareTo(p2);
             }
         });
+    }
+
+    /**
+     * Retourne la TreeMap publique des employés triés par CIN.
+     */
+    public TreeMap<Employe, Departement> getEmployeDepartementMap() {
+        return employeDepartementMap;
     }
 
     @Override
